@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار المعرفة - الفصحى الملكية</title>
+    <style>
+        :root {
+            --royal-cyan: #00d2ff;
+            --royal-pink: #ff007f;
+            --pure-gold: #ffd700;
+            --deep-space: #090a0f;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', serif; cursor: default; }
+        
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        #app-container {
+            width: 100%; max-width: 480px; height: 92vh;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            position: relative; border-radius: 40px;
+            border: 2px solid rgba(0, 210, 255, 0.3);
+            box-shadow: 0 0 60px rgba(0, 210, 255, 0.15);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+
+        .copyright-tag {
+            position: absolute; bottom: 8px; width: 100%; text-align: center;
+            font-size: 11px; color: var(--royal-cyan); font-weight: bold; opacity: 0.8;
+        }
+
+        .screen { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 25px; text-align: center; animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none !important; }
+
+        .neon-title {
+            font-size: 38px; color: #fff;
+            background: linear-gradient(to right, var(--royal-cyan), var(--royal-pink));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 5px; filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.4));
+        }
+
+        .input-field {
+            width: 85%; padding: 18px; border-radius: 15px; border: 2px solid var(--royal-cyan);
+            background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 18px; text-align: center;
+            margin: 30px 0; outline: none; box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        .btn-royal {
+            background: linear-gradient(45deg, var(--royal-cyan), var(--royal-pink));
+            color: white; border: none; padding: 18px 60px; border-radius: 50px;
+            font-size: 22px; font-weight: bold; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px 25px rgba(255, 0, 127, 0.3);
+        }
+        .btn-royal:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 35px var(--royal-pink); }
+
+        /* واجهة اللعب */
+        .header { width: 100%; padding: 15px 25px; display: flex; justify-content: space-between; color: #fff; font-weight: bold; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .progress-wrap { width: 100%; height: 6px; background: rgba(255,255,255,0.05); }
+        #bar { height: 100%; width: 100%; background: var(--royal-cyan); box-shadow: 0 0 15px var(--royal-cyan); transition: width 1s linear; }
+
+        .q-img-frame { width: 100%; height: 210px; border-radius: 25px; overflow: hidden; margin: 20px 0; border: 2px solid var(--royal-cyan); background: #000; }
+        #ui-img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s; }
+
+        .q-text { font-size: 23px; color: #fff; font-weight: 800; margin-bottom: 20px; line-height: 1.5; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+
+        .options-grid { display: grid; gap: 12px; width: 100%; }
+        .opt {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff; padding: 18px; border-radius: 15px; font-size: 18px; transition: 0.3s; text-align: right; font-weight: 600;
+        }
+        .opt:hover { background: rgba(0, 210, 255, 0.2); border-color: var(--royal-cyan); }
+
+        .correct-fx { background: #00b894 !important; box-shadow: 0 0 25px #00b894; animation: pulse 0.5s; }
+        .wrong-fx { background: #d63031 !important; box-shadow: 0 0 25px #d63031; animation: shake 0.4s; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+        /* الشهادة الملكية */
+        .cert { background: white; color: #000; padding: 35px; border-radius: 20px; border: 12px double var(--pure-gold); position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.5); }
+        .cert-name { font-size: 32px; color: #1a2a6c; font-weight: 900; text-decoration: underline; margin: 15px 0; }
+        .cert-rank { font-size: 24px; font-weight: bold; color: var(--royal-pink); background: #eee; padding: 5px 15px; border-radius: 10px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <audio id="s-win" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+    <audio id="s-lose" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
+
+    <div id="app-container">
+        <div class="copyright-tag">تصميم وتطوير: زياد عماد - ٢٠٢٦ ©</div>
+
+        <div id="scr-start" class="screen">
+            <div style="font-size: 80px; margin-bottom: 15px; filter: drop-shadow(0 0 15px var(--royal-cyan));">🏛️</div>
+            <h1 class="neon-title">اختبار المعرفة</h1>
+            <p style="color: var(--royal-cyan); font-weight: bold; letter-spacing: 1px;">تحدي النخبة باللغة العربية الفصحى</p>
+            <input type="text" id="u-name" class="input-field" placeholder="أدخل اسمك الكريم لتبدأ المسابقة...">
+            <button class="btn-royal" onclick="init()">ابدأ التحدي</button>
+        </div>
+
+        <div id="scr-play" class="screen hidden" style="padding: 0;">
+            <div class="header">
+                <div id="lives-ui">❤️❤️❤️</div>
+                <div id="score-ui">النقاط: 0</div>
+            </div>
+            <div class="progress-wrap"><div id="bar"></div></div>
+            <div class="screen" style="justify-content: flex-start;">
+                <div class="q-img-frame"><img id="ui-img" src=""></div>
+                <div id="ui-q" class="q-text"></div>
+                <div id="ui-opts" class="options-grid"></div>
+                <div id="ui-feed" style="margin-top:15px; font-weight:bold; font-size:20px;"></div>
+            </div>
+        </div>
+
+        <div id="scr-end" class="screen hidden">
+            <div class="cert">
+                <h1 style="color: var(--pure-gold); margin: 0;">🏆 وسام التميز</h1>
+                <p>بكل فخر واعتزاز، نمنح المتسابق:</p>
+                <div id="res-name" class="cert-name"></div>
+                <p>لقب الفوز المستحق:</p>
+                <div id="res-rank" class="cert-rank"></div>
+                <p style="margin-top: 15px;">النتيجة النهائية: <span id="res-score" style="color:red; font-weight:bold;"></span> من أصل ٢٠</p>
+                <div style="font-size: 10px; margin-top: 25px; opacity: 0.6; font-weight: bold;">حقوق البرمجة محفوظة للمبدع زياد عماد</div>
+            </div>
+            <button class="btn-royal" style="margin-top:25px;" onclick="location.reload()">إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {q: "ما هو أطول نهر في العالم؟", a: "نهر النيل", o: ["نهر الأمازون", "نهر النيل", "نهر المسيسيبي", "نهر الكونغو"], img: "river"},
+            {q: "من هو الصحابي الجليل الملقب بالفاروق؟", a: "عمر بن الخطاب", o: ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"], img: "history"},
+            {q: "ما هي عاصمة دولة اليابان؟", a: "طوكيو", o: ["سيول", "بكين", "طوكيو", "هانوي"], img: "tokyo"},
+            {q: "ما هو الكوكب الذي يلقب بالكوكب الأحمر؟", a: "المريخ", o: ["كوكب الزهرة", "كوكب المريخ", "كوكب المشتري", "كوكب زحل"], img: "mars"},
+            {q: "ما هو المعدن الوحيد الذي يوجد في حالة سائلة؟", a: "الزئبق", o: ["الحديد", "النحاس", "الزئبق", "الرصاص"], img: "science"},
+            {q: "كم عدد أضلاع الشكل الهندسي السداسي؟", a: "6 أضلاع", o: ["4 أضلاع", "5 أضلاع", "6 أضلاع", "8 أضلاع"], img: "math"},
+            {q: "ما هي أكبر قارة في العالم من حيث المساحة؟", a: "آسيا", o: ["قارة أفريقيا", "قارة أوروبا", "قارة آسيا", "قارة أمريكا"], img: "asia"},
+            {q: "من هو المخترع الذي اخترع المصباح الكهربائي؟", a: "توماس إديسون", o: ["إسحاق نيوتن", "توماس إديسون", "نيكولا تسلا", "ليوناردو دا فينشي"], img: "light"},
+            {q: "ما هو الحيوان الذي يُلقب بسفينة الصحراء؟", a: "الجمل", o: ["الحصان", "الجمل", "الفيل", "الزرافة"], img: "camel"},
+            {q: "في أي مدينة عالمية يقع برج إيفل الشهير؟", a: "باريس", o: ["لندن", "روما", "باريس", "مدريد"], img: "paris"},
+            {q: "ما هو أكبر محيط في العالم من حيث المساحة؟", a: "المحيط الهادئ", o: ["المحيط الأطلسي", "المحيط الهندي", "المحيط الهادئ", "المحيط المتجمد"], img: "ocean"},
+            {q: "كم عدد صمامات قلب الإنسان؟", a: "4", o: ["2", "3", "4", "5"], img: "heart"},
+            {q: "ما هي العملة الرسمية لدولة الكويت؟", a: "الدينار الكويتي", o: ["الريال", "الدرهم", "الدينار الكويتي", "الجنيه"], img: "kuwait"},
+            {q: "من هو اللاعب الأكثر فوزاً بجائزة الكرة الذهبية؟", a: "ليونيل ميسي", o: ["كريستيانو رونالدو", "ليونيل ميسي", "بيليه", "زين الدين زيدان"], img: "football"},
+            {q: "ما هو العلم الذي يختص بدراسة طبقات الأرض؟", a: "الجيولوجيا", o: ["علم الفلك", "علم الجيولوجيا", "علم الكيمياء", "علم الفيزياء"], img: "geology"},
+            {q: "ما هو العضو المسؤول عن تصفية الدم في الإنسان؟", a: "الكلية", o: ["القلب", "الكلية", "الرئة", "الكبد"], img: "health"},
+            {q: "ما هي أكبر الغابات المطيرة في العالم؟", a: "غابات الأمازون", o: ["غابات السافانا", "غابات الأمازون", "غابات التايغا", "الغابة السوداء"], img: "forest"},
+            {q: "كم عدد الألوان التي يتكون منها قوس قزح؟", a: "7", o: ["5", "6", "7", "8"], img: "rainbow"},
+            {q: "ما هو البحر الذي يفصل بين قارتي أفريقيا وأوروبا؟", a: "البحر المتوسط", o: ["البحر الأحمر", "البحر الميت", "البحر المتوسط", "البحر الأسود"], img: "sea"},
+            {q: "ما هو أضخم حيوان يعيش حالياً على كوكب الأرض؟", a: "الحوت الأزرق", o: ["الفيل الأفريقي", "الحوت الأزرق", "القرش الأبيض", "الديناصور"], img: "whale"}
+        ];
+
+        let s = { user: "", score: 0, lives: 3, idx: 0, list: [], timer: null };
+
+        // محرك الفصاحة الرقمي المطور
+        function fushaSpeak(text, callback) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'ar-EG'; 
+            u.rate = 0.9; 
+            u.pitch = 1.0;
+            u.onend = () => { if(callback) callback(); };
+            window.speechSynthesis.speak(u);
+        }
+
+        function init() {
+            const name = document.getElementById('u-name').value;
+            if(!name.trim()) { fushaSpeak("عذراً أيها المتسابق، يرجى إدخال اسمك أولاً لنبدأ المسابقة"); return; }
+            s.user = name;
+            s.list = [...questions].sort(() => Math.random() - 0.5);
+            document.getElementById('scr-start').classList.add('hidden');
+            document.getElementById('scr-play').classList.remove('hidden');
+            fushaSpeak(`مرحباً بك يا سيد ${s.user} في اختبار المعرفة العظيم. استعد للسؤال الأول`, run);
+        }
+
+        function run() {
+            if(s.idx >= 20 || s.lives <= 0) { finish(); return; }
+            const q = s.list[s.idx];
+            document.getElementById('ui-q').innerText = q.q;
+            document.getElementById('ui-feed').innerText = "";
+            
+            const img = document.getElementById('ui-img');
+            img.style.opacity = '0';
+            img.src = `https://images.unsplash.com/photo-1518000000000?w=400&q=80&sig=${s.idx}&keyword=${q.img}`;
+            img.onload = () => img.style.opacity = '1';
+            img.onerror = () => img.src = "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=400";
+
+            const opts = document.getElementById('ui-opts');
+            opts.innerHTML = "";
+            [...q.o].sort(() => Math.random() - 0.5).forEach(opt => {
+                const b = document.createElement('button');
+                b.className = "opt"; b.innerText = opt;
+                b.onclick = () => check(b, opt, q.a);
+                opts.appendChild(b);
+            });
+            fushaSpeak(q.q);
+            timer();
+        }
+
+        function timer() {
+            let t = 60;
+            const bar = document.getElementById('bar');
+            clearInterval(s.timer);
+            s.timer = setInterval(() => {
+                t--;
+                bar.style.width = (t/60*100) + "%";
+                if(t < 15) bar.style.boxShadow = "0 0 20px red"; else bar.style.boxShadow = "0 0 15px var(--royal-cyan)";
+                if(t <= 0) { 
+                    s.lives--; 
+                    document.getElementById('s-lose').play();
+                    fushaSpeak("للأسف، انتهى الوقت المخصص للسؤال وفقدت محاولة واحدة", next);
+                    updateUI(); 
+                }
+            }, 1000);
+        }
+
+        function check(btn, pick, correct) {
+            clearInterval(s.timer);
+            document.querySelectorAll('.opt').forEach(b => b.style.pointerEvents = 'none');
+            const f = document.getElementById('ui-feed');
+
+            if(pick === correct) {
+                s.score++; btn.classList.add('correct-fx');
+                document.getElementById('s-win').play();
+                const praise = ["أحسنت القول، إجابة صحيحة تماماً", "رائع جداً، أنت تمتلك ثقافة واسعة", "إجابة عبقرية، استمر في هذا التقدم", "مذهل، لقد أصبت كبد الحقيقة"];
+                fushaSpeak(praise[Math.floor(Math.random()*praise.length)], next);
+            } else {
+                s.lives--; btn.classList.add('wrong-fx');
+                document.getElementById('s-lose').play();
+                document.querySelectorAll('.opt').forEach(b => { if(b.innerText === correct) b.classList.add('correct-fx'); });
+                fushaSpeak(`للأسف يا سيد ${s.user}، الإجابة الصحيحة هي ${correct}`, next);
+            }
+            updateUI();
+        }
+
+        function next() { setTimeout(() => { s.idx++; run(); }, 1200); }
+
+        function updateUI() {
+            document.getElementById('score-ui').innerText = "مجموع النقاط: " + s.score;
+            document.getElementById('lives-ui').innerText = "❤️".repeat(Math.max(0, s.lives));
+            if(s.lives === 1) fushaSpeak("انتبه أيها البطل، تبقت لك فرصة واحدة فقط!");
+            if(s.lives <= 0) finish();
+        }
+
+        function finish() {
+            clearInterval(s.timer);
+            document.getElementById('scr-play').classList.add('hidden');
+            document.getElementById('scr-end').classList.remove('hidden');
+            document.getElementById('res-name').innerText = s.user;
+            document.getElementById('res-score').innerText = s.score;
+            
+            let rank = "";
+            if (s.score >= 18) rank = "ملك المعرفة الفصيحة 👑";
+            else if (s.score >= 14) rank = "المثقف العبقري ✨";
+            else rank = "طالب العلم المثابر 🧭";
+            
+            document.getElementById('res-rank').innerText = rank;
+            fushaSpeak(`لقد انتهت الرحلة المعرفية يا ${s.user}. حصلت على لقب ${rank}. مبارك لك هذا الإنجاز`);
+        }
+    </script>
+</body>
+</html>
